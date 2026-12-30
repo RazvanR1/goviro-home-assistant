@@ -1,5 +1,8 @@
 # Goviro pentru Home Assistant
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/razvanr1)
+[![Revolut](https://img.shields.io/badge/Revolut-support-191C1F?logo=revolut&logoColor=white)](https://revolut.me/mirceah6ec)
+
 Activitățile tale din aplicația Goviro (bicicletă, alergare, mers, drumeție, antrenamente acasă), în Home Assistant:
 
 - o pagină Goviro în bara laterală, cu săptămâna, luna, anul, seria și lista activităților
