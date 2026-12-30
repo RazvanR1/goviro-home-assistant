@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Link Goviro",
+        "menu_options": {
+          "account": "With a Goviro account (email and password)",
+          "phone": "With the phone (QR code)"
+        },
+        "menu_option_descriptions": {
+          "account": "Activities come from the Goviro server, within 5 minutes.",
+          "phone": "Your whole history comes straight from the phone, plus the activity in progress."
+        }
+      },
+      "account": {
+        "title": "Goviro account",
+        "description": "Enter the email and password you use in Goviro. Home Assistant does not keep the password.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "phone": {
+        "title": "Link your phone",
+        "description": "1. On your phone, in Goviro, open Profil, Mai mult, “Servicii legate”, Home Assistant.\n2. Scan the code below, or copy the text under it and paste it in Goviro.\n3. When Goviro says “Legat”, press Submit here.",
+        "data": {
+          "qr": "QR code",
+          "code": "Code to copy"
+        },
+        "data_description": {
+          "code": "Use it when Home Assistant is open on the same phone as Goviro. Do not share it."
+        }
+      }
+    },
+    "error": {
+      "not_linked": "The phone is not linked yet. Scan or paste the code in Goviro, then try again.",
+      "invalid_auth": "The email or password is not right.",
+      "cannot_connect": "The Goviro server is not answering. Try again."
+    },
+    "abort": {
+      "no_url": "Home Assistant does not know its own address. Set it under Settings, System, Network, then try again.",
+      "relinked": "This phone was already here and has been linked again.",
+      "wrong_account": "That is a different account from the one linked here.",
+      "reauth_successful": "The link works again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "Activity in progress"
+      }
+    },
+    "calendar": {
+      "activities": {
+        "name": "Activities"
+      }
+    },
+    "event": {
+      "finished": {
+        "name": "Activity finished",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "bicicleta": "Cycling",
+              "alergare": "Running",
+              "mers": "Walking",
+              "drumetie": "Hiking",
+              "acasa": "Indoor"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last": {
+        "name": "Last activity",
+        "state_attributes": {
+          "sport": {
+            "name": "Sport",
+            "state": {
+              "bicicleta": "Cycling",
+              "alergare": "Running",
+              "mers": "Walking",
+              "drumetie": "Hiking",
+              "acasa": "Indoor"
+            }
+          },
+          "pace_min_km": {
+            "name": "Pace (min/km)"
+          },
+          "speed_km_h": {
+            "name": "Average speed (km/h)"
+          },
+          "heart_rate": {
+            "name": "Average heart rate"
+          },
+          "ascent_m": {
+            "name": "Ascent (m)"
+          }
+        }
+      },
+      "last_distance": {
+        "name": "Last activity distance"
+      },
+      "last_duration": {
+        "name": "Last activity duration"
+      },
+      "last_end": {
+        "name": "Last activity finished"
+      },
+      "week_distance": {
+        "name": "Distance this week"
+      },
+      "week_duration": {
+        "name": "Time this week"
+      },
+      "week_count": {
+        "name": "Activities this week"
+      },
+      "month_distance": {
+        "name": "Distance this month"
+      },
+      "year_distance": {
+        "name": "Distance this year"
+      },
+      "total_distance": {
+        "name": "Total distance"
+      },
+      "streak": {
+        "name": "Week streak"
+      }
+    }
+  }
+}

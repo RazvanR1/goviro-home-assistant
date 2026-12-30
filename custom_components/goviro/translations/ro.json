@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Leagă Goviro",
+        "menu_options": {
+          "account": "Cu contul Goviro (email și parolă)",
+          "phone": "Cu telefonul (cod QR)"
+        },
+        "menu_option_descriptions": {
+          "account": "Activitățile vin de pe serverul Goviro, la cel mult 5 minute.",
+          "phone": "Tot istoricul vine direct de pe telefon, plus activitatea în desfășurare."
+        }
+      },
+      "account": {
+        "title": "Contul Goviro",
+        "description": "Scrie emailul și parola cu care intri în Goviro. Parola nu se păstrează în Home Assistant.",
+        "data": {
+          "email": "Email",
+          "password": "Parolă"
+        }
+      },
+      "phone": {
+        "title": "Leagă telefonul",
+        "description": "1. Pe telefon, în Goviro, deschide Profil, Mai mult, „Servicii legate”, Home Assistant.\n2. Scanează codul de mai jos sau copiază textul de sub el și lipește-l în Goviro.\n3. După ce Goviro scrie „Legat”, apasă aici „Trimite”.",
+        "data": {
+          "qr": "Cod QR",
+          "code": "Cod de copiat"
+        },
+        "data_description": {
+          "code": "Folosește-l dacă ai Home Assistant deschis chiar pe telefonul cu Goviro. Nu îl da altcuiva."
+        }
+      }
+    },
+    "error": {
+      "not_linked": "Telefonul nu s-a legat încă. Scanează sau lipește codul în Goviro, apoi apasă din nou.",
+      "invalid_auth": "Emailul sau parola nu sunt bune.",
+      "cannot_connect": "Serverul Goviro nu răspunde acum. Încearcă din nou."
+    },
+    "abort": {
+      "no_url": "Home Assistant nu își știe adresa. Scrie-o la Setări, Sistem, Rețea, apoi încearcă din nou.",
+      "relinked": "Telefonul era deja aici și a fost legat din nou.",
+      "wrong_account": "Ai intrat cu alt cont decât cel legat aici.",
+      "reauth_successful": "Legătura merge din nou."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "Activitate în desfășurare"
+      }
+    },
+    "calendar": {
+      "activities": {
+        "name": "Activități"
+      }
+    },
+    "event": {
+      "finished": {
+        "name": "Activitate încheiată",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "bicicleta": "Bicicletă",
+              "alergare": "Alergare",
+              "mers": "Mers pe jos",
+              "drumetie": "Drumeție",
+              "acasa": "Acasă"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last": {
+        "name": "Ultima activitate",
+        "state_attributes": {
+          "sport": {
+            "name": "Sport",
+            "state": {
+              "bicicleta": "Bicicletă",
+              "alergare": "Alergare",
+              "mers": "Mers pe jos",
+              "drumetie": "Drumeție",
+              "acasa": "Acasă"
+            }
+          },
+          "pace_min_km": {
+            "name": "Ritm (min/km)"
+          },
+          "speed_km_h": {
+            "name": "Viteză medie (km/h)"
+          },
+          "heart_rate": {
+            "name": "Puls mediu"
+          },
+          "ascent_m": {
+            "name": "Urcare (m)"
+          }
+        }
+      },
+      "last_distance": {
+        "name": "Distanța ultimei activități"
+      },
+      "last_duration": {
+        "name": "Durata ultimei activități"
+      },
+      "last_end": {
+        "name": "Ultima activitate încheiată"
+      },
+      "week_distance": {
+        "name": "Distanță săptămâna asta"
+      },
+      "week_duration": {
+        "name": "Timp săptămâna asta"
+      },
+      "week_count": {
+        "name": "Activități săptămâna asta"
+      },
+      "month_distance": {
+        "name": "Distanță luna asta"
+      },
+      "year_distance": {
+        "name": "Distanță anul acesta"
+      },
+      "total_distance": {
+        "name": "Distanță în total"
+      },
+      "streak": {
+        "name": "Serie de săptămâni"
+      }
+    }
+  }
+}
